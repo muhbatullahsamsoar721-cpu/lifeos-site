@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI LifeOS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:Arial;background:#0a0a2e;color:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px}
+        .container{max-width:600px;text-align:center}
+        h1{background:linear-gradient(90deg,#00d4ff,#7b2ff7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:3em}
+        .box{background:rgba(255,255,255,0.05);border-radius:15px;padding:30px;margin:20px 0}
+        textarea{width:100%;padding:15px;margin:10px 0;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.3);color:#fff;font-size:16px}
+        button{width:100%;padding:15px;background:linear-gradient(90deg,#7b2ff7,#3b82f6);color:#fff;border:none;border-radius:10px;font-size:18px;font-weight:bold;cursor:pointer}
+        .result{display:none;margin-top:20px;padding:20px;background:rgba(0,255,100,0.1);border-radius:10px;text-align:left}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 AI LifeOS</h1>
+        <p style="color:#8899aa">Your Life Operating System</p>
+        <div class="box">
+            <h2>🎯 What's Your Goal?</h2>
+            <textarea id="goal" rows="3" placeholder="Describe your dream..."></textarea>
+            <button onclick="simulate()">🔮 Generate Clarity</button>
+        </div>
+        <div class="result" id="result"></div>
+        <p style="color:#667788;margin-top:30px">🇦🇫 Built with ❤️ from Afghanistan</p>
+    </div>
+    <script>
+    function simulate() {
+        const goal = document.getElementById('goal').value.trim();
+        if(!goal || goal.length < 5) { alert('Please enter your goal'); return; }
+        const words = goal.split(' ').length;
+        const clarity = Math.min(95, 50 + words * 2);
+        const result = document.getElementById('result');
+        result.style.display = 'block';
+        result.innerHTML = `
+            <p>📊 CLARITY SCORE: <b>${clarity}%</b></p>
+            <p>🔮 Analysis for: "${goal.substring(0, 50)}..."</p>
+            <p>⚡ Start today. Take one small action.</p>
+            <p>💎 You have unlimited potential!</p>
+        `;
+    }
+    </script>
+</body>
+</html>
